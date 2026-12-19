@@ -2,11 +2,11 @@
 
 ## Download
 
-**[Download the latest MSI installer](https://github.com/dwkrueger2/kr-pdf-reviewer-dist/releases/latest)**
+**[Download the MSI installer](https://github.com/dwkrueger2/kr-pdf-reviewer-dist/releases/download/v1.1.0-patch34/KR-PDF-Reviewer-1.1.0-patch34-x64.msi)**
 
-**[Download the latest portable version](https://github.com/dwkrueger2/kr-pdf-reviewer-dist/releases/latest)**
+**[Download the portable version](https://github.com/dwkrueger2/kr-pdf-reviewer-dist/releases/download/v1.1.0-patch34/KR-PDF-Reviewer-1.1.0-patch34-x64-portable.exe)**
 
-The latest release page contains the MSI, portable executable, SHA-256 checksums, license notices and installation documentation. Open **Releases** to select an older version.
+The [latest release page](https://github.com/dwkrueger2/kr-pdf-reviewer-dist/releases/latest) contains the MSI, portable executable, SHA-256 checksums, license notices and installation documentation. Open **Releases** to select an older version.
 
 ## Current release
 
