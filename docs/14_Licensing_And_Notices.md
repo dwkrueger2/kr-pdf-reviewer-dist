@@ -15,9 +15,9 @@ MIT does not require a separate click-through EULA. The current installer can di
 
 ## What ships with a release
 
-`dist/LICENSE-KR.txt` is the project license beside the downloadable MSI and portable executable. `dist/THIRD-PARTY-NOTICES.txt` is the generated runtime license and notice bundle. The installed runtime contains the same notice bytes beside the executable and inside the application archive, plus Electron Builder's separate `LICENSE.electron.txt` and `LICENSES.chromium.html` files. `dist/14_Licensing_And_Notices.md` is this human-readable catalog; it summarizes but does not replace the legal notice files.
+The GitHub Release assets include `LICENSE-KR.txt` beside the downloadable MSI and portable executable, plus `THIRD-PARTY-NOTICES.txt` as the generated runtime license and notice bundle. The installed runtime contains the same notice bytes beside the executable and inside the application archive, plus Electron Builder's separate `LICENSE.electron.txt` and `LICENSES.chromium.html` files. This document is the human-readable catalog; it summarizes but does not replace the legal notice files.
 
-About → License shows the project MIT text. About → Open-source notices opens the generated runtime bundle. `pnpm test:dist` compares the release-root, ASAR and installed copies byte-for-byte. Preserve all of these files when distributing a copy. This is an engineering inventory, not a complete legal opinion about every jurisdiction, codec patent or future dependency.
+About → License shows the project MIT text. About → Open-source notices opens the generated runtime bundle. The release's `distribution-verification.json` records the byte-for-byte notice comparison between the release build, ASAR and installed runtime. Preserve all of these files when mirroring a copy. This is an engineering inventory, not a complete legal opinion about every jurisdiction, codec patent or future dependency.
 
 ## Runtime and bundled UI
 
@@ -59,8 +59,8 @@ This inventory was read from the pinned local packages, not guessed from package
 
 ## Notice generation and release checklist
 
-`scripts/build-distributables.mjs` reads the pinned runtime package license and common NOTICE files and writes `artifacts/distribution/app/THIRD-PARTY-NOTICES.txt`. Packaging places those exact bytes in the ASAR and beside the installed executable, then copies them to `dist/THIRD-PARTY-NOTICES.txt` for download review. `scripts/verify-distributables.mjs` fails if any copy is missing or differs. Do not hand-edit the generated bundle or replace it with this summary.
+The source build reads the pinned runtime package license and common NOTICE files, places the exact bytes in the application archive and installed runtime, and publishes the verified bundle as the `THIRD-PARTY-NOTICES.txt` GitHub Release asset. This distribution repository does not regenerate or hand-edit that file. Do not replace the generated bundle with this summary.
 
-Before distributing, run `pnpm dist`, confirm `dist/LICENSE-KR.txt` and `dist/THIRD-PARTY-NOTICES.txt` are present, and run `pnpm test:dist`. Keep the notice files with both the MSI and portable executable. Build caches, fixtures, source maps and development-only packages are not release payload.
+Before publishing, confirm the Release includes `LICENSE-KR.txt`, `THIRD-PARTY-NOTICES.txt`, `release.json`, `SHA256SUMS.txt` and `distribution-verification.json`. Keep the notice files with both the MSI and portable executable. Build caches, fixtures, source maps and development-only packages are not release payload.
 
 Toolchain references: [Node.js license](https://github.com/nodejs/node/blob/main/LICENSE), [pnpm license](https://github.com/pnpm/pnpm/blob/main/LICENSE). These developer tools are not installed by the application MSI.

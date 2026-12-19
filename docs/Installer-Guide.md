@@ -1,23 +1,23 @@
 # 13 — Installing, Removing and Understanding the MSI
 
-<small>Version 1.2</small><br>
-<small>Updated Dec 14, 2026 9:24am</small>
+<small>Version 1.3</small><br>
+<small>Updated Dec 19, 2026 11:40am America/Chicago</small>
 
 ## What this release contains
 
-Application **1.1.0, build 12**; Windows Installer version **1.1.12**; application EXE, preview DLL and registration utility file version **1.1.0.12**. These all derive from the root `package.json`; the application About dialog shows its version/build and product icon. The MSI upgrade family and preview COM identity stay stable across builds. Windows compares the first three fields of an MSI ProductVersion, so the global build counter is used in the third field instead of relying on an ignored fourth revision. See [Microsoft ProductVersion](https://learn.microsoft.com/en-us/windows/win32/msi/productversion).
+Application **1.1.0, build 34**; Windows Installer version **1.1.34**; application EXE, preview DLL and registration utility file version **1.1.0.34**. These values are recorded in the release metadata and shown by the application About dialog. The MSI upgrade family and preview COM identity stay stable across builds. Windows compares the first three fields of an MSI ProductVersion, so the global build counter is used in the third field instead of relying on an ignored fourth revision. See [Microsoft ProductVersion](https://learn.microsoft.com/en-us/windows/win32/msi/productversion).
 
 The MSI installs the reviewer and its optional, enabled-by-default Explorer PDF preview feature. The no-install EXE runs the reviewer without registering anything. This is a Windows x64 release. Preview uses Windows' .NET Framework 4.x runtime and built-in PDF rendering engine; it needs neither Electron inside Explorer nor a second bundled PDF engine. The SDK/compiler is a developer prerequisite, not an end-user dependency.
 
 ## Install, repair and uninstall
 
-Double-click `dist/KR-PDF-Reviewer-1.1.0-patch12-x64.msi` to use its setup wizard. The preview checkbox controls the Explorer component. Installing requires administrator rights. Your default PDF-opening application is left unchanged; a fresh preview-enabled install selects KR as the machine PDF preview provider and saves the prior provider. Existing per-user overrides remain effective.
+Download `KR-PDF-Reviewer-1.1.0-patch34-x64.msi` from the [latest GitHub Release](https://github.com/dwkrueger2/kr-pdf-reviewer-dist/releases/latest) and double-click it to use its setup wizard. The preview checkbox controls the Explorer component. Installing requires administrator rights. Your default PDF-opening application is left unchanged; a fresh preview-enabled install selects KR as the machine PDF preview provider and saves the prior provider. Existing per-user overrides remain effective.
 
 From an elevated **64-bit PowerShell** terminal, quiet install with logging and no automatic restart:
 
 ```powershell
-Set-Location C:\Repos2\kr-pdf-reviewer
-$msi = (Resolve-Path '.\dist\KR-PDF-Reviewer-1.1.0-patch12-x64.msi').Path
+Set-Location C:\Path\To\Downloaded\Release
+$msi = (Resolve-Path '.\KR-PDF-Reviewer-1.1.0-patch34-x64.msi').Path
 $log = Join-Path $env:TEMP 'KR-PDF-Reviewer-install.log'
 $result = Start-Process msiexec.exe -WindowStyle Hidden -Wait -PassThru -ArgumentList @('/i', ('"{0}"' -f $msi), '/qn', '/norestart', '/L*v', ('"{0}"' -f $log))
 $result.ExitCode
@@ -30,8 +30,8 @@ Repair through Installed apps or run `msiexec.exe /famus "path-to-the-same.msi"`
 **Uninstall is part of this MSI.** Use Windows Settings → Apps → Installed apps → KR PDF Reviewer → Uninstall, rerun the installed version's MSI and choose Remove, or use the same package with `/x`:
 
 ```powershell
-Set-Location C:\Repos2\kr-pdf-reviewer
-$msi = (Resolve-Path '.\dist\KR-PDF-Reviewer-1.1.0-patch12-x64.msi').Path
+Set-Location C:\Path\To\Downloaded\Release
+$msi = (Resolve-Path '.\KR-PDF-Reviewer-1.1.0-patch34-x64.msi').Path
 $log = Join-Path $env:TEMP 'KR-PDF-Reviewer-uninstall.log'
 $result = Start-Process msiexec.exe -WindowStyle Hidden -Wait -PassThru -ArgumentList @('/x', ('"{0}"' -f $msi), '/qn', '/norestart', '/L*v', ('"{0}"' -f $log))
 $result.ExitCode
@@ -58,7 +58,6 @@ Windows Installer may need a restart if Explorer's preview surrogate or the appl
 Normal deployment should use the MSI. The installed utility is useful for diagnosis or explicitly switching preview back to KR. It operates on the **machine** registration; per-user overrides can still take precedence. Locate the permanent installed directory through the MSI-owned registry value:
 
 ```powershell
-Set-Location C:\Repos2\kr-pdf-reviewer
 $installed = (Get-ItemProperty -LiteralPath 'HKLM:\SOFTWARE\KR PDF Reviewer').InstallLocation
 $previewTool = Join-Path $installed 'preview\KR.PreviewRegistration.exe'
 & $previewTool --status | Out-Host
@@ -67,7 +66,6 @@ $previewTool = Join-Path $installed 'preview\KR.PreviewRegistration.exe'
 `--status` only reads registration. From an elevated administrator terminal:
 
 ```powershell
-Set-Location C:\Repos2\kr-pdf-reviewer
 $installed = (Get-ItemProperty -LiteralPath 'HKLM:\SOFTWARE\KR PDF Reviewer').InstallLocation
 $previewTool = Join-Path $installed 'preview\KR.PreviewRegistration.exe'
 & $previewTool --register | Out-Host
@@ -81,14 +79,7 @@ This is a .NET Framework COM assembly. `regsvr32` expects a native self-register
 
 ## How to read the MSI
 
-An MSI is a structured Windows Installer database with an embedded file payload and tables describing actions. Opening it in a text editor is not useful. Our read-only inspector exports selected tables as both **JSON** and standard tab-delimited **IDT** files; it does not install anything:
-
-```powershell
-Set-Location C:\Repos2\kr-pdf-reviewer
-.\scripts\Inspect-Msi.ps1 -MsiPath '.\dist\KR-PDF-Reviewer-1.1.0-patch12-x64.msi'
-```
-
-Read the results in `artifacts/msi-inspection/`. You can restrict the export with `-Tables Property,Feature,Registry,CustomAction,InstallExecuteSequence`. Microsoft's [Orca database editor](https://learn.microsoft.com/en-us/windows/win32/msi/orca-exe) is another way to browse MSI tables. Inspecting a package does not execute its custom actions.
+An MSI is a structured Windows Installer database with an embedded file payload and tables describing actions. Opening it in a text editor is not useful. Use the MSI's **Repair** or **Uninstall** entries in Windows Settings for lifecycle management. For read-only table inspection, use Microsoft's [Orca database editor](https://learn.microsoft.com/en-us/windows/win32/msi/orca-exe). The attached `distribution-verification.json` records the automated package checks; inspecting a package does not execute its custom actions.
 
 | Table | What it tells you |
 | --- | --- |
@@ -118,13 +109,13 @@ Enable Explorer's Preview pane and **Folder Options → View → Show preview ha
 
 Windows can still block existing internet-marked files; the optional new-download policy does not remove their marks. See [Microsoft's explanation](https://support.microsoft.com/en-us/servicing/os/windows/docs/2025/10/file-explorer-automatically-disables-the-preview-feature-for-files-downloaded-from-the-internet).
 
-The component's native COM vtable/rendering and file integrity are tested in a private window host. Registration/install/remove/rollback behavior is tested against an isolated registry subtree, without changing the computer's PDF preview selection. MSI database inspection verifies the intended feature, payload and actions. Actual installed Explorer/installer lifecycle acceptance and trusted signing remain distinct from those checks; see the current verification report. Local review packages are unsigned. The portable EXE continues to run without any registration.
+The component's native COM vtable/rendering and file integrity are tested in a private window host. Registration/install/remove/rollback behavior is tested against an isolated registry subtree, without changing the computer's PDF preview selection. MSI database inspection verifies the intended feature, payload and actions. Actual installed Explorer/installer lifecycle acceptance and trusted signing remain distinct from those checks; see the attached `distribution-verification.json`. Local review packages are unsigned. The portable EXE continues to run without any registration.
 
-## Build 11: branding, license and preview diagnosis
+## Branding, license and preview notes
 
 The wizard now uses the supplied KR artwork and palette. About identifies the MIT license and opens its full text; [guide 14](14_Licensing_And_Notices.md) explains runtime/development licenses and why a separate EULA acceptance screen is unnecessary for MIT.
 
-The installed earlier build accepted COM activation but stayed on Loading PDF in a separate-process synthetic test. Build 11 gives the preview a dedicated STA UI thread/message loop; a private COM class factory and separate host now verify actual RPC rendering on every normal build, without changing machine registration. Actual Explorer testing of the updated installed component is still required; source rebuilds do not update Program Files automatically.
+The preview component uses a dedicated STA UI thread/message loop, a private COM class factory and a separate host for RPC rendering. Actual Explorer testing of the installed component remains distinct from package inspection. Installing a newer release updates the installed Program Files copy; rebuilding the source repository does not update an existing installation automatically.
 
 ## Version 1.1.0 organizational installation
 

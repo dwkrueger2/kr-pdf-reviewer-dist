@@ -1,18 +1,18 @@
 # 15 — Version 1.1.0 MSI and Intune Deployment
 
-<small>Version 1.0</small><br>
-<small>Updated Dec 14, 2026 9:26am</small>
+<small>Version 1.1</small><br>
+<small>Updated Dec 19, 2026 11:40am America/Chicago</small>
 
 ## Release and execution context
 
-Application **1.1.0, build 12**, Windows file version **1.1.0.12**, MSI ProductVersion **1.1.12**. The operational build counter remains increasing across semantic releases; the upgrade family stays unchanged. Use the MSI for Windows x64 devices. Node/pnpm/SDK are developer tools and are not required on managed devices. Artifacts remain unsigned until organization-approved signing is configured.
+Application **1.1.0, build 34**, Windows file version **1.1.0.34**, MSI ProductVersion **1.1.34**. The operational build counter remains increasing across semantic releases; the upgrade family stays unchanged. Use the MSI asset from the [latest GitHub Release](https://github.com/dwkrueger2/kr-pdf-reviewer-dist/releases/latest) for Windows x64 devices. Node/pnpm/SDK are developer tools and are not required on managed devices. Artifacts remain unsigned until organization-approved signing is configured.
 
 The MSI installs per machine and supports Windows Installer's quiet mode. For an Intune Windows line-of-business MSI application, upload the MSI and select the appropriate device installation context/assignments. Intune manages MSI execution. If using a Win32 application instead, package the MSI using your normal Intune content-preparation workflow and configure SYSTEM installation with the command below; generating/uploading an .intunewin package is separate from building the MSI.
 
 Example Win32 install command, relative to the packaged content directory:
 
 ```text
-msiexec.exe /i "KR-PDF-Reviewer-1.1.0-patch12-x64.msi" /qn /norestart KR_DISABLE_DOWNLOAD_MARKING=1 KR_OFFER_DEFAULT=0
+msiexec.exe /i "KR-PDF-Reviewer-1.1.0-patch34-x64.msi" /qn /norestart KR_DISABLE_DOWNLOAD_MARKING=1 KR_OFFER_DEFAULT=0
 ```
 
 Example uninstall command, substituting this MSI's actual ProductCode from the package inspection:
@@ -21,7 +21,7 @@ Example uninstall command, substituting this MSI's actual ProductCode from the p
 msiexec.exe /x "{PRODUCT-CODE-FROM-THIS-MSI}" /qn /norestart
 ```
 
-Use the MSI product code/version for detection. `scripts/Inspect-Msi.ps1` exports the Property table; `artifacts/distribution/msi.json` also records ProductCode after package verification. ProductCode identifies the package; UpgradeCode identifies the permanent family. Do not use the prior release's ProductCode for new-release detection. Exit 0 is success; 3010 indicates success with a restart required. Configure Intune's normal soft-reboot handling and capture verbose MSI logs when troubleshooting.
+Use the MSI product code/version for detection. The release's `distribution-verification.json` records the package verification results; the MSI itself remains the authoritative source for ProductCode and ProductVersion. ProductCode identifies the package; UpgradeCode identifies the permanent family. Do not use the prior release's ProductCode for new-release detection. Exit 0 is success; 3010 indicates success with a restart required. Configure Intune's normal soft-reboot handling and capture verbose MSI logs when troubleshooting.
 
 ## Default-enabled download-marking option
 
@@ -36,7 +36,6 @@ The helper retains the previous **local GPO value**, including an absent value, 
 Read-only diagnosis of the local GPO, using the permanently installed helper:
 
 ```powershell
-Set-Location C:\Repos2\kr-pdf-reviewer
 & 'C:\Program Files\KR PDF Reviewer\preview\KR.PreviewRegistration.exe' --policy-status | Out-Host
 ```
 
@@ -54,4 +53,4 @@ For organizational default-PDF assignment without prompting, use the organizatio
 
 No unconditional reboot is authored. `/norestart` prevents automatic reboot; it does not guarantee that locked files or a cached preview host need no restart. Windows Installer Restart Manager and Intune reboot handling apply. A user sign-out/sign-in also refreshes user policy and replaces old preview-host state. The installer does not kill Explorer or forcibly restart unrelated applications.
 
-Before a fleet rollout, pilot interactive and SYSTEM installs, policy opt-out, repair, upgrade, failed-install rollback and uninstall on disposable managed Windows devices. Verify effective user policy after sign-in, organization-policy precedence, absence of Settings/UI in silent mode, default-app handoff only in full UI, and preview-host refresh. Private registry tests and harmless MSI command probes are not substitutes for an actual Intune/SYSTEM policy-save/uninstall pilot. See [verification evidence](distribution-verification.json) for observed results and outstanding checks.
+Before a fleet rollout, pilot interactive and SYSTEM installs, policy opt-out, repair, upgrade, failed-install rollback and uninstall on disposable managed Windows devices. Verify effective user policy after sign-in, organization-policy precedence, absence of Settings/UI in silent mode, default-app handoff only in full UI, and preview-host refresh. Private registry tests and harmless MSI command probes are not substitutes for an actual Intune/SYSTEM policy-save/uninstall pilot. See the attached [verification evidence](distribution-verification.json) for observed results and outstanding checks. Download the MSI and companion assets from the [latest GitHub Release](https://github.com/dwkrueger2/kr-pdf-reviewer-dist/releases/latest); this repository does not contain a source build toolchain.

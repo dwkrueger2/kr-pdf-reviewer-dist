@@ -5,7 +5,7 @@
 
 ## View and Edit states
 
-Documents open in **View** state. The controls icon beside the filename, Ctrl+E or **Edit → Edit PDF** enters **Edit** state. The editing palette, page checkboxes, page operations and PDF editing menu commands are only active in Edit state; leaving it returns the reader to a quiet viewing surface. The version marker beneath the application icon uses the current `v1.1.0p18` patch form and its tooltip also identifies the current state.
+Documents open in **View** state. The controls icon beside the filename, Ctrl+E or **Edit → Edit PDF** enters **Edit** state. The editing palette, page checkboxes, page operations and PDF editing menu commands are only active in Edit state; leaving it returns the reader to a quiet viewing surface. The current release displays `v1.1.0p34` beneath the application icon and in its tooltip.
 
 Digitally signed and encrypted documents show a lock status beside the filename. A signed document says **Locked - Digitally signed** and remains readable, but Edit is unavailable because changing bytes would invalidate the signed original. The encrypted state has the same protection for authoring. The explanation is available from the lock tooltip and the status message; use an authorized unencrypted working copy when editing is required.
 
