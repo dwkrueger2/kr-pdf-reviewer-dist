@@ -1,18 +1,18 @@
-# 15 — Version 1.1.0 MSI and Intune Deployment
+# 15 — Version 2.0.1 MSI and Intune Deployment
 
 <small>Version 1.1</small><br>
-<small>Updated Dec 19, 2026 11:40am America/Chicago</small>
+<small>Updated Dec 19, 2026 11:58am America/Chicago</small>
 
 ## Release and execution context
 
-Application **1.1.0, build 34**, Windows file version **1.1.0.34**, MSI ProductVersion **1.1.34**. The operational build counter remains increasing across semantic releases; the upgrade family stays unchanged. Use the MSI asset from the [latest GitHub Release](https://github.com/dwkrueger2/kr-pdf-reviewer-dist/releases/latest) for Windows x64 devices. Node/pnpm/SDK are developer tools and are not required on managed devices. Artifacts remain unsigned until organization-approved signing is configured.
+Application **2.0.1, build 2**, Windows file version **2.0.1.2**, MSI ProductVersion **2.0.1003**. The operational build counter remains increasing across semantic releases; the upgrade family stays unchanged. Use the MSI asset from the [latest GitHub Release](https://github.com/dwkrueger2/kr-pdf-reviewer-dist/releases/latest) for Windows x64 devices. Node/pnpm/SDK are developer tools and are not required on managed devices. Artifacts remain unsigned until organization-approved signing is configured.
 
 The MSI installs per machine and supports Windows Installer's quiet mode. For an Intune Windows line-of-business MSI application, upload the MSI and select the appropriate device installation context/assignments. Intune manages MSI execution. If using a Win32 application instead, package the MSI using your normal Intune content-preparation workflow and configure SYSTEM installation with the command below; generating/uploading an .intunewin package is separate from building the MSI.
 
 Example Win32 install command, relative to the packaged content directory:
 
 ```text
-msiexec.exe /i "KR-PDF-Reviewer-1.1.0-patch34-x64.msi" /qn /norestart KR_DISABLE_DOWNLOAD_MARKING=1 KR_OFFER_DEFAULT=0
+msiexec.exe /i "KR-PDF-Reviewer-2.0.1-patch2-x64.msi" /qn /norestart KR_DISABLE_DOWNLOAD_MARKING=1 KR_OFFER_DEFAULT=0
 ```
 
 Example uninstall command, substituting this MSI's actual ProductCode from the package inspection:

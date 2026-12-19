@@ -1,23 +1,23 @@
 # 13 — Installing, Removing and Understanding the MSI
 
 <small>Version 1.3</small><br>
-<small>Updated Dec 19, 2026 11:40am America/Chicago</small>
+<small>Updated Dec 19, 2026 11:58am America/Chicago</small>
 
 ## What this release contains
 
-Application **1.1.0, build 34**; Windows Installer version **1.1.34**; application EXE, preview DLL and registration utility file version **1.1.0.34**. These values are recorded in the release metadata and shown by the application About dialog. The MSI upgrade family and preview COM identity stay stable across builds. Windows compares the first three fields of an MSI ProductVersion, so the global build counter is used in the third field instead of relying on an ignored fourth revision. See [Microsoft ProductVersion](https://learn.microsoft.com/en-us/windows/win32/msi/productversion).
+Application **2.0.1, build 2**; Windows Installer version **2.0.1003**; application EXE, preview DLL and registration utility file version **2.0.1.2**. These values are recorded in the release metadata and shown by the application About dialog. The MSI upgrade family and preview COM identity stay stable across builds. Windows compares the first three fields of an MSI ProductVersion, so the global build counter is used in the third field instead of relying on an ignored fourth revision. See [Microsoft ProductVersion](https://learn.microsoft.com/en-us/windows/win32/msi/productversion).
 
 The MSI installs the reviewer and its optional, enabled-by-default Explorer PDF preview feature. The no-install EXE runs the reviewer without registering anything. This is a Windows x64 release. Preview uses Windows' .NET Framework 4.x runtime and built-in PDF rendering engine; it needs neither Electron inside Explorer nor a second bundled PDF engine. The SDK/compiler is a developer prerequisite, not an end-user dependency.
 
 ## Install, repair and uninstall
 
-Download `KR-PDF-Reviewer-1.1.0-patch34-x64.msi` from the [latest GitHub Release](https://github.com/dwkrueger2/kr-pdf-reviewer-dist/releases/latest) and double-click it to use its setup wizard. The preview checkbox controls the Explorer component. Installing requires administrator rights. Your default PDF-opening application is left unchanged; a fresh preview-enabled install selects KR as the machine PDF preview provider and saves the prior provider. Existing per-user overrides remain effective.
+Download `KR-PDF-Reviewer-2.0.1-patch2-x64.msi` from the [latest GitHub Release](https://github.com/dwkrueger2/kr-pdf-reviewer-dist/releases/latest) and double-click it to use its setup wizard. The preview checkbox controls the Explorer component. Installing requires administrator rights. Your default PDF-opening application is left unchanged; a fresh preview-enabled install selects KR as the machine PDF preview provider and saves the prior provider. Existing per-user overrides remain effective.
 
 From an elevated **64-bit PowerShell** terminal, quiet install with logging and no automatic restart:
 
 ```powershell
 Set-Location C:\Path\To\Downloaded\Release
-$msi = (Resolve-Path '.\KR-PDF-Reviewer-1.1.0-patch34-x64.msi').Path
+$msi = (Resolve-Path '.\KR-PDF-Reviewer-2.0.1-patch2-x64.msi').Path
 $log = Join-Path $env:TEMP 'KR-PDF-Reviewer-install.log'
 $result = Start-Process msiexec.exe -WindowStyle Hidden -Wait -PassThru -ArgumentList @('/i', ('"{0}"' -f $msi), '/qn', '/norestart', '/L*v', ('"{0}"' -f $log))
 $result.ExitCode
@@ -31,7 +31,7 @@ Repair through Installed apps or run `msiexec.exe /famus "path-to-the-same.msi"`
 
 ```powershell
 Set-Location C:\Path\To\Downloaded\Release
-$msi = (Resolve-Path '.\KR-PDF-Reviewer-1.1.0-patch34-x64.msi').Path
+$msi = (Resolve-Path '.\KR-PDF-Reviewer-2.0.1-patch2-x64.msi').Path
 $log = Join-Path $env:TEMP 'KR-PDF-Reviewer-uninstall.log'
 $result = Start-Process msiexec.exe -WindowStyle Hidden -Wait -PassThru -ArgumentList @('/x', ('"{0}"' -f $msi), '/qn', '/norestart', '/L*v', ('"{0}"' -f $log))
 $result.ExitCode
@@ -117,7 +117,7 @@ The wizard now uses the supplied KR artwork and palette. About identifies the MI
 
 The preview component uses a dedicated STA UI thread/message loop, a private COM class factory and a separate host for RPC rendering. Actual Explorer testing of the installed component remains distinct from package inspection. Installing a newer release updates the installed Program Files copy; rebuilding the source repository does not update an existing installation automatically.
 
-## Version 1.1.0 organizational installation
+## Version 2.0.1 organizational installation
 
 See [guide 15](15_Intune_Deployment.md). The MSI defaults KR_DISABLE_DOWNLOAD_MARKING=1 and KR_OFFER_DEFAULT=1. Download marking is changed through the local GPO user section, so a SYSTEM installation configures a baseline for users rather than SYSTEM’s HKCU. Domain/MDM policy takes precedence. Existing file marks stay intact. Uninstall restores the prior local GPO value only while KR’s applied DWORD 1 remains unchanged; it cannot recreate marks on downloads made while marking was disabled.
 

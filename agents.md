@@ -7,6 +7,28 @@ Updated: Dec 19, 2026 11:40am America/Chicago
 
 This repository is a release catalog for KR PDF Reviewer. It contains a concise README, user-facing documentation and GitHub Release assets. It is not a source repository. Do not add application source, `node_modules`, build caches, test fixtures, private documents, credentials or signing keys.
 
+## Intended architecture and distribution boundary
+
+```text
+kr-pdf-reviewer\
+  Development source and build output
+  dist\*.msi and dist\*-portable.exe
+        │
+        │ review, approve, verify SHA-256
+        ▼
+kr-pdf-reviewer-dist\
+  Public catalog repository
+  README, release metadata, checksums, documentation
+        │
+        ▼
+GitHub Release: v<version>-patch<patch>
+  Approved MSI
+  Approved portable EXE
+  Hashes and notices
+```
+
+Never build binaries in this repository. It receives only the exact hash-verified artifacts and user-facing documentation from the source build checkout. The root README is the download landing page; the GitHub Release is the binary distribution location.
+
 ## Layout
 
 - Root `README.md` is the download landing page. Keep the latest release link near the top; users should not browse folders to find binaries.
@@ -18,11 +40,15 @@ This repository is a release catalog for KR PDF Reviewer. It contains a concise 
 
 1. Obtain the verified release only from the built `kr-pdf-reviewer` project's `dist/` folder.
 2. Confirm the version, patch number, MSI version and SHA-256 values in `release.json` and `SHA256SUMS.txt`.
-3. Create a tag matching the release, such as `v1.1.0-patch34`, from the approved repository commit.
+3. Create a tag matching the release, such as `v2.0.1-patch2`, from the approved repository commit.
 4. Create a GitHub Release from that tag and mark it as the latest approved release. Use a draft until every asset is uploaded and verified.
 5. Attach the MSI, portable executable, `SHA256SUMS.txt`, `release.json`, `distribution-verification.json`, `LICENSE-KR.txt`, `THIRD-PARTY-NOTICES.txt` and the relevant user guides.
 6. Link the release page from the root README. Do not put large binaries back into the repository tree.
 7. Review the release page and download each binary or verify its displayed asset before publishing.
+
+## Release-note format
+
+Each release must include a release note with the version and patch, a feature implementation list using permanent IDs and the catalog format (for example `F037 — Non-destructive OCR for search and selection`), separate implemented/acceptance-limited/partial/pending sections, exact artifact names and hashes, license/notice assets and known limitations. Describe KR PDF Reviewer behavior and product decisions directly. Do not use competitor names or imply that the application copies another product.
 
 ## Release safety
 

@@ -2,21 +2,21 @@
 
 ## Download
 
-**[Download the MSI installer](https://github.com/dwkrueger2/kr-pdf-reviewer-dist/releases/download/v1.1.0-patch34/KR-PDF-Reviewer-1.1.0-patch34-x64.msi)**
+**[Download the MSI installer](https://github.com/dwkrueger2/kr-pdf-reviewer-dist/releases/download/v2.0.1-patch2/KR-PDF-Reviewer-2.0.1-patch2-x64.msi)**
 
-**[Download the portable version](https://github.com/dwkrueger2/kr-pdf-reviewer-dist/releases/download/v1.1.0-patch34/KR-PDF-Reviewer-1.1.0-patch34-x64-portable.exe)**
+**[Download the portable version](https://github.com/dwkrueger2/kr-pdf-reviewer-dist/releases/download/v2.0.1-patch2/KR-PDF-Reviewer-2.0.1-patch2-x64-portable.exe)**
 
 The [latest release page](https://github.com/dwkrueger2/kr-pdf-reviewer-dist/releases/latest) contains the MSI, portable executable, SHA-256 checksums, license notices and installation documentation. Open **Releases** to select an older version.
 
 ## Current release
 
-The current approved release is [KR PDF Reviewer 1.1.0 patch34](https://github.com/dwkrueger2/kr-pdf-reviewer-dist/releases/tag/v1.1.0-patch34).
+The current approved release is [KR PDF Reviewer 2.0.1 patch2](https://github.com/dwkrueger2/kr-pdf-reviewer-dist/releases/tag/v2.0.1-patch2).
 
 - [Installer guide](docs/Installer-Guide.md)
 - [Review guide](docs/Review-Guide.md)
 - [Intune deployment](docs/15_Intune_Deployment.md)
 - [Licensing and third-party notices](docs/14_Licensing_And_Notices.md)
-- [Release notes](docs/releases/v1.1.0-patch34.md)
+- [Release notes](docs/releases/v2.0.1-patch2.md)
 
 The MSI is the normal organizational installation package. The portable executable runs without installation. Both packages are unsigned local review builds; read the release notes and verification report before deployment.
 

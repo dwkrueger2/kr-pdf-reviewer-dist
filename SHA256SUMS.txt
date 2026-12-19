@@ -1,0 +1,2 @@
+0dc20d0bc6b7d2868be4b5cb653f07482e30ad8878ef12d0f7a648476fa54aa4  KR-PDF-Reviewer-2.0.1-patch2-x64.msi
+a9aa13c8707d097d746013eae1867605c09e0d0d63b09760140aaec53f97c6b4  KR-PDF-Reviewer-2.0.1-patch2-x64-portable.exe

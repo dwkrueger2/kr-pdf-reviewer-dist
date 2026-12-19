@@ -5,7 +5,7 @@
 
 ## View and Edit states
 
-Documents open in **View** state. The controls icon beside the filename, Ctrl+E or **Edit → Edit PDF** enters **Edit** state. The editing palette, page checkboxes, page operations and PDF editing menu commands are only active in Edit state; leaving it returns the reader to a quiet viewing surface. The current release displays `v1.1.0p34` beneath the application icon and in its tooltip.
+Documents open in **View** state. The controls icon beside the filename, Ctrl+E or **Edit → Edit PDF** enters **Edit** state. The editing palette, page checkboxes, page operations and PDF editing menu commands are only active in Edit state; leaving it returns the reader to a quiet viewing surface. The current release displays `v2.0.1p2` beneath the application icon and in its tooltip.
 
 Digitally signed and encrypted documents show a lock status beside the filename. A signed document says **Locked - Digitally signed** and remains readable, but Edit is unavailable because changing bytes would invalidate the signed original. The encrypted state has the same protection for authoring. The explanation is available from the lock tooltip and the status message; use an authorized unencrypted working copy when editing is required.
 
@@ -23,7 +23,7 @@ Overlay text uses standard PDF Helvetica and supported Western European characte
 
 ## Image-only PDFs and scanned pages
 
-The renderer ships PDF.js decoder assets, including the JBIG2 WASM decoder used by many scanned certificates. A PDF.js warning such as `Jbig2Error: JBig2 failed to initialize` means the decoder asset was missing or could not initialize; it is a renderer/deployment problem, not evidence that the PDF has zero pages. The application build now copies these assets into `dist/renderer/wasm` and the packaged ASAR. Image-only pages remain non-selectable until OCR is implemented, but their visible image should render.
+The renderer ships PDF.js decoder assets, including the JBIG2 WASM decoder used by many scanned certificates. A PDF.js warning such as `Jbig2Error: JBig2 failed to initialize` means the decoder asset was missing or could not initialize; it is a renderer/deployment problem, not evidence that the PDF has zero pages. The application build packages these assets in the ASAR. Image-only pages can use the explicit OCR workflow when `KR_REVIEWER_OCR_TOOL_ROOT` points to the approved external OCR toolchain; OCR preserves the scan image while staging searchable/copyable text.
 
 ## Organize and assemble pages
 
