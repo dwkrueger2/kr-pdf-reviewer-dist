@@ -48,7 +48,7 @@ Never build binaries in this repository. It receives only the exact hash-verifie
 
 ## Release-note format
 
-Each release must include a release note with the version and patch, a feature implementation list using permanent IDs and the catalog format (for example `F037 — Non-destructive OCR for search and selection`), separate implemented/acceptance-limited/partial/pending sections, exact artifact names and hashes, license/notice assets and known limitations. Describe KR PDF Reviewer behavior and product decisions directly. Do not use competitor names or imply that the application copies another product.
+Each release must include a release note with the version and patch, a feature implementation list using permanent IDs and the catalog format (for example `F037 — Non-destructive OCR for search and selection`), separate implemented/acceptance-limited/partial/pending sections, exact artifact names and hashes, license/notice assets and known limitations. Describe KR PDF Reviewer behavior and product decisions directly. Do not use other-product names or imitation language, and do not imply that the application copies another product.
 
 ## Release safety
 
