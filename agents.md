@@ -1,6 +1,6 @@
 # KR PDF Reviewer Distribution Repository Guide
 
-Document version: 1.0  
+Document version: 1.0
 Updated: Dec 19, 2026 11:24am America/Chicago
 
 ## Purpose
