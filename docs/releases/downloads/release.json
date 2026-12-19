@@ -1,0 +1,25 @@
+{
+  "version": "2.0.1",
+  "patchNum": "2",
+  "msiVersion": "2.0.1003",
+  "architecture": "x64",
+  "signed": false,
+  "preview": {
+    "fileVersion": "2.0.1.2",
+    "classId": "{497EC6B0-5866-41B1-9E56-D6D7151AB540}",
+    "enabledByDefault": true
+  },
+  "builtAt": "2026-12-19T19:58:17.259Z",
+  "artifacts": [
+    {
+      "file": "KR-PDF-Reviewer-2.0.1-patch2-x64.msi",
+      "size": 129904640,
+      "sha256": "0dc20d0bc6b7d2868be4b5cb653f07482e30ad8878ef12d0f7a648476fa54aa4"
+    },
+    {
+      "file": "KR-PDF-Reviewer-2.0.1-patch2-x64-portable.exe",
+      "size": 112239072,
+      "sha256": "a9aa13c8707d097d746013eae1867605c09e0d0d63b09760140aaec53f97c6b4"
+    }
+  ]
+}

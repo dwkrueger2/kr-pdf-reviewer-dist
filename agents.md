@@ -19,6 +19,7 @@ kr-pdf-reviewer\
 kr-pdf-reviewer-dist\
   Public catalog repository
   README, release metadata, checksums, documentation
+  docs/releases/downloads/ — synchronized hash-verified download mirror
         │
         ▼
 GitHub Release: v<version>-patch<patch>
@@ -31,8 +32,9 @@ Never build binaries in this repository. It receives only the exact hash-verifie
 
 ## Layout
 
-- Root `README.md` is the download landing page. Keep the latest release link near the top; users should not browse folders to find binaries.
+- Root `README.md` is the download landing page. Keep the latest release link near the top; users should not need to browse folders to find binaries.
 - `docs/` contains stable user guides, licensing information and release notes.
+- `docs/releases/downloads/` contains the exact approved MSI, portable executable and companion files for the newest release. It is a visible repository mirror, not a separately built payload.
 - GitHub Releases contain the MSI, portable executable, checksums, license notices and release-specific verification report.
 - Root `LICENSE` is the project MIT license. Release assets also carry `LICENSE-KR.txt` and `THIRD-PARTY-NOTICES.txt`.
 
@@ -43,8 +45,10 @@ Never build binaries in this repository. It receives only the exact hash-verifie
 3. Create a tag matching the release, such as `v2.0.1-patch2`, from the approved repository commit.
 4. Create a GitHub Release from that tag and mark it as the latest approved release. Use a draft until every asset is uploaded and verified.
 5. Attach the MSI, portable executable, `SHA256SUMS.txt`, `release.json`, `distribution-verification.json`, `LICENSE-KR.txt`, `THIRD-PARTY-NOTICES.txt` and the relevant user guides.
-6. Link the release page from the root README. Do not put large binaries back into the repository tree.
-7. Review the release page and download each binary or verify its displayed asset before publishing.
+6. Copy the exact approved binaries and companion files into `docs/releases/downloads/`; do not rebuild or rename them. Keep the mirror synchronized with the release assets.
+7. Track the MSI and portable executable with Git LFS and verify the mirror hashes against `release.json` and `SHA256SUMS.txt`.
+8. Link the release page from the root README. The GitHub Release remains authoritative; the repository mirror exists for browsing, auditing and offline catalog review.
+9. Review the release page and download each binary or verify its displayed asset before publishing.
 
 ## Release-note format
 

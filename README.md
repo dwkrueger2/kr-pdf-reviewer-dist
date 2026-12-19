@@ -8,6 +8,14 @@
 
 The [latest release page](https://github.com/dwkrueger2/kr-pdf-reviewer-dist/releases/latest) contains the MSI, portable executable, SHA-256 checksums, license notices and installation documentation. Open **Releases** to select an older version.
 
+## Repository download mirror
+
+The same hash-verified files are also mirrored in [`docs/releases/downloads/`](docs/releases/downloads/) for repository browsing and offline catalog review. The GitHub Release remains the authoritative versioned distribution page.
+
+- [MSI installer mirror](docs/releases/downloads/KR-PDF-Reviewer-2.0.1-patch2-x64.msi)
+- [Portable executable mirror](docs/releases/downloads/KR-PDF-Reviewer-2.0.1-patch2-x64-portable.exe)
+- [SHA-256 checksums](docs/releases/downloads/SHA256SUMS.txt)
+
 ## Current release
 
 The current approved release is [KR PDF Reviewer 2.0.1 patch2](https://github.com/dwkrueger2/kr-pdf-reviewer-dist/releases/tag/v2.0.1-patch2).
