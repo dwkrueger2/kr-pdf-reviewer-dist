@@ -1,0 +1,25 @@
+{
+  "version": "1.1.0",
+  "patchNum": "34",
+  "msiVersion": "1.1.34",
+  "architecture": "x64",
+  "signed": false,
+  "preview": {
+    "fileVersion": "1.1.0.34",
+    "classId": "{497EC6B0-5866-41B1-9E56-D6D7151AB540}",
+    "enabledByDefault": true
+  },
+  "builtAt": "2026-12-19T15:03:36.479Z",
+  "artifacts": [
+    {
+      "file": "KR-PDF-Reviewer-1.1.0-patch34-x64.msi",
+      "size": 129888256,
+      "sha256": "49c261144469ebc5a46f6025ef9f1555993c295e16417435102394d07987a95e"
+    },
+    {
+      "file": "KR-PDF-Reviewer-1.1.0-patch34-x64-portable.exe",
+      "size": 112234622,
+      "sha256": "182e72c901a28c6ac19919523f67a76a5c64e5e2a63373de7972781e5579402d"
+    }
+  ]
+}
