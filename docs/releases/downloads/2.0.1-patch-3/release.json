@@ -1,0 +1,50 @@
+{
+  "version": "2.0.1",
+  "patchNum": "3",
+  "releaseFolder": "2.0.1-patch-3",
+  "unpackedDirectory": "artifacts/distribution/unpacked",
+  "msiVersion": "2.0.1004",
+  "architecture": "x64",
+  "signed": false,
+  "runtime": {
+    "version": "1.0.0",
+    "sha256": "624b3899e72c4c318da20d8bc31f0bf4d3628d60d6ee3a6c56eff08e53f93f7a",
+    "cached": true
+  },
+  "preview": {
+    "fileVersion": "2.0.1.3",
+    "classId": "{497EC6B0-5866-41B1-9E56-D6D7151AB540}",
+    "enabledByDefault": true
+  },
+  "builtAt": "2026-12-19T23:41:58.875Z",
+  "artifacts": [
+    {
+      "file": "KR-PDF-Reviewer-2.0.1-patch3-x64-without-ocr.msi",
+      "variant": "reviewer-without-ocr",
+      "size": 129880064,
+      "sha256": "32a8bd487191e705ee57776ccc0bde4eba5fa86b735042c125d7ace6329c9ffb",
+      "path": "2.0.1-patch-3/KR-PDF-Reviewer-2.0.1-patch3-x64-without-ocr.msi"
+    },
+    {
+      "file": "KR-PDF-Reviewer-2.0.1-patch3-x64-portable.exe",
+      "variant": "portable",
+      "size": 112240630,
+      "sha256": "4b72d1ca8d8c3ed2dded56c93434ba1976d6e4f776a42340a1c2a8fe472caf01",
+      "path": "2.0.1-patch-3/KR-PDF-Reviewer-2.0.1-patch3-x64-portable.exe"
+    },
+    {
+      "file": "KR-PDF-Reviewer-2.0.1-patch3-x64-with-ocr.msi",
+      "variant": "reviewer-with-ocr",
+      "size": 216007473,
+      "sha256": "9978a50f1d06c980a6a69422a30019ec59bcb7624f770503e671ebc58dfeb379",
+      "path": "2.0.1-patch-3/KR-PDF-Reviewer-2.0.1-patch3-x64-with-ocr.msi"
+    },
+    {
+      "file": "KR-PDF-Reviewer-OCR-Runtime-1.0.0.msi",
+      "variant": "ocr-runtime",
+      "size": 89802917,
+      "sha256": "31851dd623481b3071fa8b3843a96efc4fd9c75dd26c5230a03ed15a65c6ecf1",
+      "path": "2.0.1-patch-3/KR-PDF-Reviewer-OCR-Runtime-1.0.0.msi"
+    }
+  ]
+}

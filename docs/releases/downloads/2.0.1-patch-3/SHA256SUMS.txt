@@ -1,0 +1,4 @@
+32a8bd487191e705ee57776ccc0bde4eba5fa86b735042c125d7ace6329c9ffb  KR-PDF-Reviewer-2.0.1-patch3-x64-without-ocr.msi
+4b72d1ca8d8c3ed2dded56c93434ba1976d6e4f776a42340a1c2a8fe472caf01  KR-PDF-Reviewer-2.0.1-patch3-x64-portable.exe
+9978a50f1d06c980a6a69422a30019ec59bcb7624f770503e671ebc58dfeb379  KR-PDF-Reviewer-2.0.1-patch3-x64-with-ocr.msi
+31851dd623481b3071fa8b3843a96efc4fd9c75dd26c5230a03ed15a65c6ecf1  KR-PDF-Reviewer-OCR-Runtime-1.0.0.msi
