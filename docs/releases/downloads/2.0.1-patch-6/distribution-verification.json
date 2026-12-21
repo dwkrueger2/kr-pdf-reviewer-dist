@@ -1,0 +1,66 @@
+{
+  "checkedAt": "2026-12-21T05:21:11.935Z",
+  "passed": true,
+  "version": "2.0.1",
+  "patchNum": "6",
+  "checks": [
+    {
+      "name": "Distributable sizes and SHA-256 hashes match manifest",
+      "passed": true
+    },
+    {
+      "name": "ASAR contains required runtime assets/notices and excludes dependencies, fixtures, samples and source maps",
+      "passed": true
+    },
+    {
+      "name": "Generated third-party notices are identical in the release root, ASAR and installed runtime",
+      "passed": true
+    },
+    {
+      "name": "MSI x64 versions, optional preview feature/COM registration, rollback/uninstall actions and unchanged PDF opener default",
+      "passed": true
+    },
+    {
+      "name": "Isolated MSI executes captured EXE commands across install/remove, commit and forced rollback without installing application files or registrations",
+      "passed": true
+    },
+    {
+      "name": "Packaged preview DLL and registration utility match tested build bytes",
+      "passed": true
+    },
+    {
+      "name": "OCR-enabled reviewer package contains the validated OCR toolchain while the lean package remains separate",
+      "passed": true
+    },
+    {
+      "name": "unpacked: cold open, Unicode path, embedded assets, search/navigation and selected-page print preview",
+      "passed": true
+    },
+    {
+      "name": "Packaged About contains branding and current application/build version without developer details",
+      "passed": true
+    },
+    {
+      "name": "Packaged ASAR runtime and real two-page PDF export",
+      "passed": true
+    },
+    {
+      "name": "ASAR worker inspects and writes a real independently parsed annotation copy; portable worker readiness checked separately",
+      "passed": true
+    },
+    {
+      "name": "portable: cold open, Unicode path, embedded assets, search/navigation and selected-page print preview",
+      "passed": true
+    },
+    {
+      "name": "Source bytes preserved and both agent-owned application sessions closed",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "MSI inspected, not installed: real Explorer host and clean-machine installer lifecycle require installed acceptance.",
+    "Unsigned local review builds.",
+    "Preview rendered through native COM test host; registration lifecycle tested in an isolated registry subtree.",
+    "Physical printer delivery unverified."
+  ]
+}
